@@ -1,48 +1,40 @@
 # Advent of Code 2026
 
-Python solutions for [Advent of Code 2026](https://adventofcode.com/2026):
-
-```
-├── src/aoc/dayDD.py          # solutions: part1(data), part2(data)
-├── tests/test_dayDD.py       # puzzle examples
-├── inputs/  puzzles/         # your input and the puzzle text as Markdown
-├── templates/                # used by `make day`
-└── packages/aoc-cli/       # `aoc` CLI helper
-```
+My Python solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 
 ## Setup
 
-```bash
-uv sync && uv run pre-commit install
-make login   # once per December: copies the AoC cookie from Chrome into ./.aoc-token (gitignored)
-```
-
-AoC has no API or login flow for tools, so they use your browser's `session` cookie (it lasts about a month). `aoc login` reads it from Chrome, Chromium or Brave (macOS, Linux; every profile, newest wins) or Firefox (`--browser firefox`, any OS), from a copy of the cookie database. On macOS the first run asks the Keychain once through Apple's `security` tool: choose **Always Allow** and it won't ask again. If no cookie can be read it opens adventofcode.com and asks you to paste it.
-
-## Daily loop
-
-The day defaults to today in AoC's timezone.
+You need [uv](https://docs.astral.sh/uv/).
 
 ```bash
-make day                     # scaffold the day, fetch input + puzzle text, open the puzzle (D=5 for another day)
-make test                    # examples
-make run                     # both parts on your input (P=1 prints just part 1's answer)
-make submit P=1              # run part 1 and submit its answer (P=2 for part 2)
-make puzzle                  # after part 1: adds part 2 to puzzles/dayDD.md
-make check                   # ruff + ty
+uv sync
+uv run pre-commit install
+make login   # saves your AoC session cookie from the browser into .aoc-token
 ```
 
-`make` needs a POSIX shell (macOS, Linux, WSL); the `aoc` CLI itself runs anywhere.
-
-## `aoc` CLI
-
-A generic AoC client in `packages/aoc-cli` (typer + httpx). Output goes to stdout (rendered Markdown in a terminal) unless you pass `-o PATH`; `-d`/`-y` default to today's puzzle in AoC's timezone (outside Dec 1–12 pass `--day`). The token comes from `$AOC_SESSION`, then `./.aoc-token`, then `~/.config/aocd/token`.
+## Usage
 
 ```bash
-aoc login  [--browser chrome|chromium|brave|firefox] [-o PATH]   # default -o ~/.config/aocd/token
-aoc input  [-d 5] [-y 2026] [-o inputs/day05.txt]
-aoc puzzle [-d 5] [-y 2026] [-o puzzles/day05.md]
-aoc submit PART ANSWER|- [-d 5] [-y 2026]   # negative answer: aoc submit 1 -- -5
+make day          # create today's files, download input and puzzle (D=5 for another day)
+make test         # run the examples
+make run          # run both parts on your input (P=1 for only part 1)
+make submit P=1   # submit part 1 (P=2 for part 2)
+make puzzle       # download part 2 of the puzzle after solving part 1
+make check        # lint and type-check
 ```
 
-`submit` posts once and never retries; if the part is already solved it just compares your answer. Set `AOC_USER_AGENT` to add your contact to requests, as AoC asks of tools.
+## Project structure
+
+```
+src/aoc/dayDD.py      solution: part1(data), part2(data)
+tests/test_dayDD.py   tests on the puzzle examples
+inputs/  puzzles/     puzzle inputs and texts
+templates/            templates for `make day`
+packages/aoc-cli/     small CLI to download inputs and submit answers
+```
+
+## References
+
+- [Advent of Code](https://adventofcode.com/2026/about)
+- [uv](https://docs.astral.sh/uv/), [ruff](https://docs.astral.sh/ruff/), [ty](https://docs.astral.sh/ty/), [pytest](https://docs.pytest.org/), [pre-commit](https://pre-commit.com/)
+- [Typer](https://typer.tiangolo.com/) and [HTTPX](https://www.python-httpx.org/), used by the CLI
