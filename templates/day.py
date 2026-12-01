@@ -1,3 +1,5 @@
+import sys
+
 from aoc.utils import read_input
 
 
@@ -11,5 +13,10 @@ def part2(data: str) -> int:
 
 if __name__ == "__main__":
     data = read_input(N)
-    print("Part 1:", part1(data))
-    print("Part 2:", part2(data))
+    if sys.argv[1:] == ["1"]:
+        print(part1(data))
+    elif sys.argv[1:] == ["2"]:
+        print(part2(data))
+    else:
+        print("Part 1:", part1(data))
+        print("Part 2:", part2(data))

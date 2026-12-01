@@ -1,0 +1,19 @@
+[project]
+name = "aoc-cli"
+version = "0.1.0"
+description = "Advent of Code CLI: browser login, inputs, puzzle text as Markdown"
+requires-python = ">=3.15"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "cryptography>=43",
+    "httpx>=0.29.0",
+    "markdownify>=1.2.4",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+aoc = "aoc_cli.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14"]
+build-backend = "uv_build"
